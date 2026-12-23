@@ -30,12 +30,12 @@ dialog{background:#151515;color:#fff;border:1px solid #54431e;border-radius:14px
 </header>
 <main class="wrap">
 <section class="hero">
- <div><div class="eyebrow">Your cinema universe</div><h1>Stories worth<br><span style="color:var(--gold)">staying for.</span></h1>
- <p>Explore movies, anime, animation and television in one place. FREEMAX streams only content it is authorised to distribute.</p>
+ <div><div class="eyebrow">Global cinema. One universe.</div><h1>Stories worth<br><span style="color:var(--gold)">staying for.</span></h1>
+ <p>Discover major international movies, superhero franchises, action, science fiction, animation, anime and hit television. FREEMAX streams only titles it is authorised to distribute.</p>
  <a href="#catalogue"><button>Explore catalogue</button></a></div>
 </section>
 <section class="section" id="catalogue">
- <h2>Discover</h2><div class="tools"><input id="search" placeholder="Search titles..." aria-label="Search titles"><select id="category"><option value="All">All categories</option><option>Movie</option><option>Anime</option><option>TV Show</option><option>Animation</option><option>Nickelodeon</option><option>Disney</option></select><select id="sort"><option value="featured">Featured</option><option value="az">A–Z</option></select></div>
+ <h2>International hits & fan favourites</h2><div class="tools"><input id="search" placeholder="Search titles..." aria-label="Search titles"><select id="category"><option value="All">All categories</option><option>Movie</option><option>Anime</option><option>TV Show</option><option>Animation</option><option>Nickelodeon</option><option>Disney</option></select><select id="sort"><option value="featured">Featured</option><option value="az">A–Z</option></select></div>
  <div class="grid" id="catalogueGrid"></div>
 </section>
 <section class="section" id="player">
@@ -94,8 +94,7 @@ dialog{background:#151515;color:#fff;border:1px solid #54431e;border-radius:14px
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const initialTitles=[
- ["Oppenheimer","Movie"],["The Dark Knight","Movie"],["Avengers: Infinity War","Movie"],["Sonic the Hedgehog","Movie"],["Spider-Man: No Way Home","Movie"],["Inside Out 2","Animation"],["Jumanji: Welcome to the Jungle","Movie"],["Interstellar","Movie"],
- ["Naruto","Anime"],["One Piece","Anime"],["Demon Slayer","Anime"],["Attack on Titan","Anime"],["Death Note","Anime"],["Sam & Cat","Nickelodeon"],["Henry Danger","Nickelodeon"],["SpongeBob SquarePants","Nickelodeon"],["The Thundermans","Nickelodeon"],["Hannah Montana","Disney"],["Wizards of Waverly Place","Disney"],["Phineas and Ferb","Animation"],["Gravity Falls","Animation"],["Tom and Jerry","Animation"],["Avatar: The Last Airbender","Animation"],["Stranger Things","TV Show"],["Wednesday","TV Show"]
+ ["Avengers: Endgame","Movie"],["Avengers: Infinity War","Movie"],["The Avengers","Movie"],["Avengers: Age of Ultron","Movie"],["Black Panther","Movie"],["Iron Man","Movie"],["Captain America: Civil War","Movie"],["Thor: Ragnarok","Movie"],["Guardians of the Galaxy","Movie"],["Doctor Strange","Movie"],["Spider-Man: No Way Home","Movie"],["Spider-Man: Across the Spider-Verse","Animation"],["Deadpool & Wolverine","Movie"],["The Dark Knight","Movie"],["The Batman","Movie"],["Man of Steel","Movie"],["Wonder Woman","Movie"],["Aquaman","Movie"],["Fast X","Movie"],["Fast Five","Movie"],["Mission: Impossible – Fallout","Movie"],["Top Gun: Maverick","Movie"],["John Wick: Chapter 4","Movie"],["The Matrix","Movie"],["Dune: Part Two","Movie"],["Avatar: The Way of Water","Movie"],["Jurassic World","Movie"],["Transformers: Rise of the Beasts","Movie"],["Harry Potter and the Sorcerer's Stone","Movie"],["The Lord of the Rings: The Fellowship of the Ring","Movie"],["The Hunger Games","Movie"],["Interstellar","Movie"],["Oppenheimer","Movie"],["Sonic the Hedgehog 3","Movie"],["Inside Out 2","Animation"],["The Super Mario Bros. Movie","Animation"],["Kung Fu Panda 4","Animation"],["Despicable Me 4","Animation"],["Naruto","Anime"],["One Piece","Anime"],["Demon Slayer","Anime"],["Jujutsu Kaisen","Anime"],["Attack on Titan","Anime"],["Death Note","Anime"],["Stranger Things","TV Show"],["Wednesday","TV Show"],["The Last of Us","TV Show"],["The Mandalorian","TV Show"],["Loki","TV Show"],["The Boys","TV Show"],["Gravity Falls","Animation"],["Avatar: The Last Airbender","Animation"]
 ].map((x,i)=>({id:i+1,title:x[0],category:x[1],streams:{},added:false}));
 let titles=JSON.parse(localStorage.getItem("fm_titles")||"null")||initialTitles;
 let watch=JSON.parse(localStorage.getItem("fm_watch")||"{}");
