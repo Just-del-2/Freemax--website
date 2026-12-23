@@ -1,2 +1,11 @@
 # Freemax--website
 Freemax cinema universe 
+
+
+## Project status
+
+FREEMAX is currently a front-end prototype. The catalogue, viewer profiles, watchlist, and Studio screen use browser-local demo data. Streaming sources, user authentication, secure administration, and payment processing are not connected.
+
+Before launching publicly or accepting money, follow the [production setup and security guide](PRODUCTION-SETUP.md). It explains the backend, licensed playback, M-Pesa verification, database protections, and launch checklist.
+
+**Important:** Do not add private API keys, payment credentials, customer data, or unauthorised movie links to this public repository.
