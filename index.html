@@ -14,7 +14,7 @@
 header{position:sticky;top:0;z-index:10;background:#090909ed;backdrop-filter:blur(12px);border-bottom:1px solid #292929;padding:12px 4%;display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap}
 .logo{font-weight:950;letter-spacing:2px;font-size:24px;color:var(--gold)}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{text-decoration:none;color:#eee;font-size:13px}nav a:hover{color:var(--gold)}
 .wrap{width:min(1180px,92%);margin:auto}.hero{min-height:310px;margin:22px auto;border:1px solid #47391b;border-radius:18px;padding:34px;display:flex;align-items:end;background:radial-gradient(ellipse at 80% 20%,#59431b 0,#221b0e 28%,#101010 68%);overflow:hidden}.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.02;margin:8px 0}.eyebrow{color:var(--gold2);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}.hero p{max-width:620px;color:#ddd}.section{margin:30px auto}.section h2{font-size:23px;margin:0 0 14px}.muted{color:var(--muted)}.tools{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.tools input,.tools select,.field{background:#171717;border:1px solid #444;color:#fff;padding:10px;border-radius:9px;min-width:0}.tools input{flex:1;min-width:180px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}.card{background:var(--panel);border:1px solid #292929;border-radius:12px;overflow:hidden}.poster{height:185px;background:linear-gradient(145deg,#29231a,#111);display:grid;place-items:center;text-align:center;padding:12px;color:var(--gold2);font-weight:850;font-size:18px}.cardbody{padding:11px}.card h3{font-size:14px;margin:0 0 4px}.card p{font-size:12px;color:var(--muted);margin:0 0 10px}.card button{width:100%;font-size:12px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}.card{background:var(--panel);border:1px solid #292929;border-radius:12px;overflow:hidden}.poster{height:185px;position:relative;overflow:hidden;background:linear-gradient(145deg,#29231a,#111);display:grid;place-items:end center;text-align:center;padding:12px;color:var(--gold2);font-weight:850;font-size:18px}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.poster span{position:relative;z-index:1;width:100%;padding:7px 5px;background:linear-gradient(transparent,#080808ed);color:#fff;text-shadow:0 2px 5px #000}.cardbody{padding:11px}.card h3{font-size:14px;margin:0 0 4px}.card p{font-size:12px;color:var(--muted);margin:0 0 10px}.card button{width:100%;font-size:12px;padding:8px}
 .panel{background:var(--panel);border:1px solid #303030;border-radius:14px;padding:17px;margin:12px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.pricegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.price{border:1px solid #54431e;background:linear-gradient(145deg,#211b10,#141414);border-radius:13px;padding:16px}.price strong{font-size:25px;color:var(--gold2)}.price h3{margin:0 0 6px}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#19160f;color:#ddd;border-radius:5px}.hidden{display:none!important}
 video{width:100%;max-height:65vh;background:#000;border-radius:12px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.controls select{background:#222;color:white;border:1px solid #555;padding:9px;border-radius:8px}
 footer{border-top:1px solid #292929;padding:28px 0;color:#aaa;margin-top:40px;font-size:13px}.pill{display:inline-block;border:1px solid #5c4920;color:var(--gold2);padding:3px 8px;border-radius:30px;font-size:11px}
@@ -30,12 +30,12 @@ dialog{background:#151515;color:#fff;border:1px solid #54431e;border-radius:14px
 </header>
 <main class="wrap">
 <section class="hero">
- <div><div class="eyebrow">Your cinema universe</div><h1>Stories worth<br><span style="color:var(--gold)">staying for.</span></h1>
- <p>Explore movies, anime, animation and television in one place. FREEMAX streams only content it is authorised to distribute.</p>
+ <div><div class="eyebrow">Global cinema. One universe.</div><h1>Stories worth<br><span style="color:var(--gold)">staying for.</span></h1>
+ <p>Discover major international movies, superhero franchises, action, science fiction, animation, anime and hit television. FREEMAX streams only titles it is authorised to distribute.</p>
  <a href="#catalogue"><button>Explore catalogue</button></a></div>
 </section>
 <section class="section" id="catalogue">
- <h2>Discover</h2><div class="tools"><input id="search" placeholder="Search titles..." aria-label="Search titles"><select id="category"><option value="All">All categories</option><option>Movie</option><option>Anime</option><option>TV Show</option><option>Animation</option><option>Nickelodeon</option><option>Disney</option></select><select id="sort"><option value="featured">Featured</option><option value="az">A–Z</option></select></div>
+ <h2>International hits & fan favourites</h2><div class="tools"><input id="search" placeholder="Search titles..." aria-label="Search titles"><select id="category"><option value="All">All categories</option><option>Movie</option><option>Anime</option><option>TV Show</option><option>Animation</option><option>Nickelodeon</option><option>Disney</option></select><select id="sort"><option value="featured">Featured</option><option value="az">A–Z</option></select></div>
  <div class="grid" id="catalogueGrid"></div>
 </section>
 <section class="section" id="player">
@@ -53,7 +53,28 @@ dialog{background:#151515;color:#fff;border:1px solid #54431e;border-radius:14px
  <h2>My FREEMAX</h2><div class="panel"><div class="row"><label>Viewer profile <select id="profileSelect" class="field"></select></label><label>New profile <input id="newProfile" class="field" placeholder="Profile name"></label><button id="addProfile">Add profile</button></div>
  <div class="row"><div><h3>Continue watching</h3><div id="continueList" class="muted small">Your local viewing progress will appear here.</div></div><div><h3>My watchlist</h3><div id="watchList" class="muted small">Your saved titles will appear here.</div></div></div><h3>Recommended</h3><div id="recommendations" class="muted small">Recommendations are based on your local watchlist.</div></div>
 </section>
-<section class="section" id="premium">
+
+<section class="section" id="secure-account">
+ <h2>FREEMAX Account</h2>
+ <div class="panel">
+  <p id="authStatus" class="muted">Create an account or sign in to connect your FREEMAX profile securely.</p>
+  <div id="authForms">
+   <div class="row">
+    <label>Display name<input id="authName" class="field" autocomplete="name" placeholder="Your name"></label>
+    <label>Email address<input id="authEmail" class="field" type="email" autocomplete="email" placeholder="you@example.com"></label>
+   </div>
+   <label>Password<input id="authPassword" class="field" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></label>
+   <div class="row"><button id="signUpBtn">Create account</button><button class="secondary" id="signInBtn">Sign in</button></div>
+   <p class="small muted">Use an email address you can access. If email confirmation is enabled, open the confirmation email before signing in. Never share your password.</p>
+  </div>
+  <div id="signedInPanel" class="hidden">
+   <p id="signedInEmail"></p>
+   <button class="secondary" id="signOutBtn">Sign out</button>
+  </div>
+  <p id="authMessage" class="small muted" role="status" aria-live="polite"></p>
+ </div>
+</section>
+\n<section class="section" id="premium">
  <h2>Choose your experience</h2><div class="notice">Eligible new Premium customers can receive one 30-day introductory trial. The trial and any later recurring payment must be clearly accepted before activation. This demo does not collect payments.</div>
  <div class="pricegrid" style="margin-top:14px">
  <div class="price"><span class="pill">FREE</span><h3>Starter</h3><strong>KSh 0</strong><p>360p where available</p><button class="secondary" onclick="alert('Free plan selected. Account activation requires the live backend.')">Choose free</button></div>
@@ -70,10 +91,10 @@ dialog{background:#151515;color:#fff;border:1px solid #54431e;border-radius:14px
 <section class="section"><h2>Help & policies</h2><div class="panel"><p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms & conditions</a> · <a href="copyright.html">Copyright & takedown policy</a></p><p class="small muted">Replace the starter policy text with reviewed, accurate policies before accepting users, especially children or international customers.</p></div></section>
 </main>
 <footer><div class="wrap">© <span id="year"></span> FREEMAX. All rights reserved. · Black & Gold Cinema Universe<br><span class="small">Prototype: local browser data only. Real streaming, user accounts, subscriptions, payments, analytics and secure administration are not connected.</span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const initialTitles=[
- ["Oppenheimer","Movie"],["The Dark Knight","Movie"],["Avengers: Infinity War","Movie"],["Sonic the Hedgehog","Movie"],["Spider-Man: No Way Home","Movie"],["Inside Out 2","Animation"],["Jumanji: Welcome to the Jungle","Movie"],["Interstellar","Movie"],
- ["Naruto","Anime"],["One Piece","Anime"],["Demon Slayer","Anime"],["Attack on Titan","Anime"],["Death Note","Anime"],["Sam & Cat","Nickelodeon"],["Henry Danger","Nickelodeon"],["SpongeBob SquarePants","Nickelodeon"],["The Thundermans","Nickelodeon"],["Hannah Montana","Disney"],["Wizards of Waverly Place","Disney"],["Phineas and Ferb","Animation"],["Gravity Falls","Animation"],["Tom and Jerry","Animation"],["Avatar: The Last Airbender","Animation"],["Stranger Things","TV Show"],["Wednesday","TV Show"]
+ ["Avengers: Endgame","Movie"],["Avengers: Infinity War","Movie"],["The Avengers","Movie"],["Avengers: Age of Ultron","Movie"],["Black Panther","Movie"],["Iron Man","Movie"],["Captain America: Civil War","Movie"],["Thor: Ragnarok","Movie"],["Guardians of the Galaxy","Movie"],["Doctor Strange","Movie"],["Spider-Man: No Way Home","Movie"],["Spider-Man: Across the Spider-Verse","Animation"],["Deadpool & Wolverine","Movie"],["The Dark Knight","Movie"],["The Batman","Movie"],["Man of Steel","Movie"],["Wonder Woman","Movie"],["Aquaman","Movie"],["Fast X","Movie"],["Fast Five","Movie"],["Mission: Impossible – Fallout","Movie"],["Top Gun: Maverick","Movie"],["John Wick: Chapter 4","Movie"],["The Matrix","Movie"],["Dune: Part Two","Movie"],["Avatar: The Way of Water","Movie"],["Jurassic World","Movie"],["Transformers: Rise of the Beasts","Movie"],["Harry Potter and the Sorcerer's Stone","Movie"],["The Lord of the Rings: The Fellowship of the Ring","Movie"],["The Hunger Games","Movie"],["Interstellar","Movie"],["Oppenheimer","Movie"],["Sonic the Hedgehog 3","Movie"],["Inside Out 2","Animation"],["The Super Mario Bros. Movie","Animation"],["Kung Fu Panda 4","Animation"],["Despicable Me 4","Animation"],["Naruto","Anime"],["One Piece","Anime"],["Demon Slayer","Anime"],["Jujutsu Kaisen","Anime"],["Attack on Titan","Anime"],["Death Note","Anime"],["Stranger Things","TV Show"],["Wednesday","TV Show"],["The Last of Us","TV Show"],["The Mandalorian","TV Show"],["Loki","TV Show"],["The Boys","TV Show"],["Gravity Falls","Animation"],["Avatar: The Last Airbender","Animation"]
 ].map((x,i)=>({id:i+1,title:x[0],category:x[1],streams:{},added:false}));
 let titles=JSON.parse(localStorage.getItem("fm_titles")||"null")||initialTitles;
 let watch=JSON.parse(localStorage.getItem("fm_watch")||"{}");
@@ -81,12 +102,66 @@ let saved=JSON.parse(localStorage.getItem("fm_saved")||"[]");
 let profiles=JSON.parse(localStorage.getItem("fm_profiles")||'["Main profile"]');
 let activeProfile=localStorage.getItem("fm_active_profile")||profiles[0];
 const $=id=>document.getElementById(id);
+const FREEMAX_SUPABASE_URL="https://igfjixezytxwrcasrlfg.supabase.co";
+const FREEMAX_SUPABASE_KEY="sb_publishable_FvFHHrU2TLW8KQpkJclDrQ_kYSwyGFi";
+const freemaxAuthClient=window.supabase?.createClient(FREEMAX_SUPABASE_URL,FREEMAX_SUPABASE_KEY);
+let freemaxProfileSync=false;
+function authMessage(message,isError=false){$("authMessage").textContent=message;$("authMessage").style.color=isError?"#ff9b9b":"#f2d27b"}
+async function refreshFREEMAXAuth(session){
+ const signedIn=!!session?.user;
+ $("authForms").classList.toggle("hidden",signedIn);
+ $("signedInPanel").classList.toggle("hidden",!signedIn);
+ $("authStatus").textContent=signedIn?"Your FREEMAX account is connected.":"Create an account or sign in to connect your FREEMAX profile securely.";
+ $("signedInEmail").textContent=signedIn?"Signed in as "+session.user.email:"";
+ if(signedIn&&!freemaxProfileSync){
+  freemaxProfileSync=true;
+  try{
+   const userId=session.user.id;
+   const {data:vp,error:vpError}=await freemaxAuthClient.from("viewer_profiles").select("id").eq("user_id",userId).limit(1);
+   if(vpError) throw vpError;
+   if(!vp?.length){
+    const {error:insertError}=await freemaxAuthClient.from("viewer_profiles").insert({user_id:userId,display_name:session.user.user_metadata?.display_name||"Main profile"});
+    if(insertError) throw insertError;
+   }
+  }catch(error){authMessage("Signed in, but profile setup needs attention: "+error.message,true)}
+  finally{freemaxProfileSync=false}
+ }
+}
+if(freemaxAuthClient){
+ $("signUpBtn").onclick=async()=>{
+  const email=$("authEmail").value.trim(),password=$("authPassword").value,name=$("authName").value.trim();
+  if(!email||password.length<8){authMessage("Enter a valid email and a password of at least 8 characters.",true);return}
+  $("signUpBtn").disabled=true;authMessage("Creating your account...");
+  try{
+   const {data,error}=await freemaxAuthClient.auth.signUp({email,password,options:{data:{display_name:name||"FREEMAX Viewer"},emailRedirectTo:"https://just-del-2.github.io/Freemax--website/"}});
+   if(error) throw error;
+   if(data.session){await refreshFREEMAXAuth(data.session);authMessage("Account created. Welcome to FREEMAX!")}
+   else authMessage("Account created. Check your email and confirm your address, then sign in.")
+  }catch(error){authMessage(error.message||"Could not create the account.",true)}
+  finally{$("signUpBtn").disabled=false}
+ };
+ $("signInBtn").onclick=async()=>{
+  const email=$("authEmail").value.trim(),password=$("authPassword").value;
+  if(!email||!password){authMessage("Enter your email and password.",true);return}
+  $("signInBtn").disabled=true;authMessage("Signing in...");
+  try{const {data,error}=await freemaxAuthClient.auth.signInWithPassword({email,password});if(error)throw error;await refreshFREEMAXAuth(data.session);authMessage("You are signed in.")}
+  catch(error){authMessage(error.message||"Could not sign in.",true)}
+  finally{$("signInBtn").disabled=false}
+ };
+ $("signOutBtn").onclick=async()=>{const {error}=await freemaxAuthClient.auth.signOut();if(error)authMessage(error.message,true);else{await refreshFREEMAXAuth(null);authMessage("You have signed out.")}};
+ freemaxAuthClient.auth.getSession().then(({data})=>refreshFREEMAXAuth(data.session));
+ freemaxAuthClient.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>refreshFREEMAXAuth(session),0)});
+}else{
+ $("authStatus").textContent="Account sign-in is unavailable because the authentication library did not load.";
+ authMessage("Check your internet connection and reload the page.",true);
+}
+
 function persist(){localStorage.setItem("fm_titles",JSON.stringify(titles));localStorage.setItem("fm_watch",JSON.stringify(watch));localStorage.setItem("fm_saved",JSON.stringify(saved));localStorage.setItem("fm_profiles",JSON.stringify(profiles));localStorage.setItem("fm_active_profile",activeProfile)}
 function render(){
  const q=$("search").value.toLowerCase(),cat=$("category").value;
  let list=titles.filter(t=>(cat==="All"||t.category===cat)&&t.title.toLowerCase().includes(q));
  if($("sort").value==="az")list.sort((a,b)=>a.title.localeCompare(b.title));
- $("catalogueGrid").innerHTML=list.map(t=>`<article class="card"><div class="poster">${escapeHtml(t.title)}</div><div class="cardbody"><h3>${escapeHtml(t.title)}</h3><p>${escapeHtml(t.category)}</p><button onclick="playTitle(${t.id})">Watch</button><button class="secondary" style="margin-top:6px" onclick="toggleSave(${t.id})">${saved.includes(t.id)?"Remove saved":"＋ Watchlist"}</button></div></article>`).join("")||'<p class="muted">No titles found.</p>';
+ $("catalogueGrid").innerHTML=list.map(t=>{const art={"Movie":"movie","Anime":"anime","TV Show":"tv-show","Animation":"animation","Nickelodeon":"nickelodeon","Disney":"disney"}[t.category]||"movie";return `<article class="card"><div class="poster"><img src="assets/posters/${art}.svg" alt="Original FREEMAX ${escapeHtml(t.category)} artwork" loading="lazy"><span>${escapeHtml(t.title)}</span></div><div class="cardbody"><h3>${escapeHtml(t.title)}</h3><p>${escapeHtml(t.category)}</p><button onclick="playTitle(${t.id})">Watch</button><button class="secondary" style="margin-top:6px" onclick="toggleSave(${t.id})">${saved.includes(t.id)?"Remove saved":"＋ Watchlist"}</button></div></article>`}).join("")||'<p class="muted">No titles found.</p>';
  $("adminTitles").textContent=titles.length;renderPersonal();
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
