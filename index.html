@@ -53,7 +53,28 @@ dialog{background:#151515;color:#fff;border:1px solid #54431e;border-radius:14px
  <h2>My FREEMAX</h2><div class="panel"><div class="row"><label>Viewer profile <select id="profileSelect" class="field"></select></label><label>New profile <input id="newProfile" class="field" placeholder="Profile name"></label><button id="addProfile">Add profile</button></div>
  <div class="row"><div><h3>Continue watching</h3><div id="continueList" class="muted small">Your local viewing progress will appear here.</div></div><div><h3>My watchlist</h3><div id="watchList" class="muted small">Your saved titles will appear here.</div></div></div><h3>Recommended</h3><div id="recommendations" class="muted small">Recommendations are based on your local watchlist.</div></div>
 </section>
-<section class="section" id="premium">
+
+<section class="section" id="secure-account">
+ <h2>FREEMAX Account</h2>
+ <div class="panel">
+  <p id="authStatus" class="muted">Create an account or sign in to connect your FREEMAX profile securely.</p>
+  <div id="authForms">
+   <div class="row">
+    <label>Display name<input id="authName" class="field" autocomplete="name" placeholder="Your name"></label>
+    <label>Email address<input id="authEmail" class="field" type="email" autocomplete="email" placeholder="you@example.com"></label>
+   </div>
+   <label>Password<input id="authPassword" class="field" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></label>
+   <div class="row"><button id="signUpBtn">Create account</button><button class="secondary" id="signInBtn">Sign in</button></div>
+   <p class="small muted">Use an email address you can access. If email confirmation is enabled, open the confirmation email before signing in. Never share your password.</p>
+  </div>
+  <div id="signedInPanel" class="hidden">
+   <p id="signedInEmail"></p>
+   <button class="secondary" id="signOutBtn">Sign out</button>
+  </div>
+  <p id="authMessage" class="small muted" role="status" aria-live="polite"></p>
+ </div>
+</section>
+\n<section class="section" id="premium">
  <h2>Choose your experience</h2><div class="notice">Eligible new Premium customers can receive one 30-day introductory trial. The trial and any later recurring payment must be clearly accepted before activation. This demo does not collect payments.</div>
  <div class="pricegrid" style="margin-top:14px">
  <div class="price"><span class="pill">FREE</span><h3>Starter</h3><strong>KSh 0</strong><p>360p where available</p><button class="secondary" onclick="alert('Free plan selected. Account activation requires the live backend.')">Choose free</button></div>
@@ -80,7 +101,58 @@ let watch=JSON.parse(localStorage.getItem("fm_watch")||"{}");
 let saved=JSON.parse(localStorage.getItem("fm_saved")||"[]");
 let profiles=JSON.parse(localStorage.getItem("fm_profiles")||'["Main profile"]');
 let activeProfile=localStorage.getItem("fm_active_profile")||profiles[0];
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);\n
+const FREEMAX_SUPABASE_URL="https://igfjixezytxwrcasrlfg.supabase.co";
+const FREEMAX_SUPABASE_KEY="sb_publishable_FvFHHrU2TLW8KQpkJclDrQ_kYSwyGFi";
+const freemaxAuthClient=window.supabase?.createClient(FREEMAX_SUPABASE_URL,FREEMAX_SUPABASE_KEY);
+function authMessage(message,isError=false){$("authMessage").textContent=message;$("authMessage").style.color=isError?"#ff9b9b":"#f2d27b"}
+async function refreshFREEMAXAuth(session){
+ const signedIn=!!session?.user;
+ $("authForms").classList.toggle("hidden",signedIn);
+ $("signedInPanel").classList.toggle("hidden",!signedIn);
+ $("authStatus").textContent=signedIn?"Your FREEMAX account is connected.":"Create an account or sign in to connect your FREEMAX profile securely.";
+ $("signedInEmail").textContent=signedIn?"Signed in as "+session.user.email:"";
+ if(signedIn){
+  try{
+   const userId=session.user.id;
+   const {data:vp,error:vpError}=await freemaxAuthClient.from("viewer_profiles").select("id").eq("user_id",userId).limit(1);
+   if(vpError) throw vpError;
+   if(!vp?.length){
+    const {error:insertError}=await freemaxAuthClient.from("viewer_profiles").insert({user_id:userId,display_name:session.user.user_metadata?.display_name||"Main profile"});
+    if(insertError) throw insertError;
+   }
+  }catch(error){authMessage("Signed in, but profile setup needs attention: "+error.message,true)}
+ }
+}
+if(freemaxAuthClient){
+ $("signUpBtn").onclick=async()=>{
+  const email=$("authEmail").value.trim(),password=$("authPassword").value,name=$("authName").value.trim();
+  if(!email||password.length<8){authMessage("Enter a valid email and a password of at least 8 characters.",true);return}
+  $("signUpBtn").disabled=true;authMessage("Creating your account...");
+  try{
+   const {data,error}=await freemaxAuthClient.auth.signUp({email,password,options:{data:{display_name:name||"FREEMAX Viewer"},emailRedirectTo:"https://just-del-2.github.io/Freemax--website/"}});
+   if(error) throw error;
+   if(data.session){await refreshFREEMAXAuth(data.session);authMessage("Account created. Welcome to FREEMAX!")}
+   else authMessage("Account created. Check your email and confirm your address, then sign in.")
+  }catch(error){authMessage(error.message||"Could not create the account.",true)}
+  finally{$("signUpBtn").disabled=false}
+ };
+ $("signInBtn").onclick=async()=>{
+  const email=$("authEmail").value.trim(),password=$("authPassword").value;
+  if(!email||!password){authMessage("Enter your email and password.",true);return}
+  $("signInBtn").disabled=true;authMessage("Signing in...");
+  try{const {data,error}=await freemaxAuthClient.auth.signInWithPassword({email,password});if(error)throw error;await refreshFREEMAXAuth(data.session);authMessage("You are signed in.")}
+  catch(error){authMessage(error.message||"Could not sign in.",true)}
+  finally{$("signInBtn").disabled=false}
+ };
+ $("signOutBtn").onclick=async()=>{const {error}=await freemaxAuthClient.auth.signOut();if(error)authMessage(error.message,true);else{await refreshFREEMAXAuth(null);authMessage("You have signed out.")}};
+ freemaxAuthClient.auth.getSession().then(({data})=>refreshFREEMAXAuth(data.session));
+ freemaxAuthClient.auth.onAuthStateChange((_event,session)=>refreshFREEMAXAuth(session));
+}else{
+ $("authStatus").textContent="Account sign-in is unavailable because the authentication library did not load.";
+ authMessage("Check your internet connection and reload the page.",true);
+}
+
 function persist(){localStorage.setItem("fm_titles",JSON.stringify(titles));localStorage.setItem("fm_watch",JSON.stringify(watch));localStorage.setItem("fm_saved",JSON.stringify(saved));localStorage.setItem("fm_profiles",JSON.stringify(profiles));localStorage.setItem("fm_active_profile",activeProfile)}
 function render(){
  const q=$("search").value.toLowerCase(),cat=$("category").value;
