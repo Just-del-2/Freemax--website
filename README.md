@@ -9,3 +9,6 @@ FREEMAX is currently a front-end prototype. The catalogue, viewer profiles, watc
 The development branch now includes a Supabase email/password account panel. Follow [the account connection guide](AUTH-CONNECTION.md) to set the allowed GitHub Pages redirect URL and test sign-up/sign-in.\n\nBefore launching publicly or accepting money, follow the [production setup and security guide](PRODUCTION-SETUP.md). It explains the backend, licensed playback, M-Pesa verification, database protections, and launch checklist.
 
 **Important:** Do not add private API keys, payment credentials, customer data, or unauthorised movie links to this public repository.
+
+
+A lightweight GitHub Actions check is included at `.github/workflows/validate.yml`; it checks the homepage's inline JavaScript, duplicate IDs, and the Supabase account UI. See `tests/validate-html.mjs`.
