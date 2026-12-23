@@ -101,7 +101,7 @@ let watch=JSON.parse(localStorage.getItem("fm_watch")||"{}");
 let saved=JSON.parse(localStorage.getItem("fm_saved")||"[]");
 let profiles=JSON.parse(localStorage.getItem("fm_profiles")||'["Main profile"]');
 let activeProfile=localStorage.getItem("fm_active_profile")||profiles[0];
-const $=id=>document.getElementById(id);\n
+const $=id=>document.getElementById(id);
 const FREEMAX_SUPABASE_URL="https://igfjixezytxwrcasrlfg.supabase.co";
 const FREEMAX_SUPABASE_KEY="sb_publishable_FvFHHrU2TLW8KQpkJclDrQ_kYSwyGFi";
 const freemaxAuthClient=window.supabase?.createClient(FREEMAX_SUPABASE_URL,FREEMAX_SUPABASE_KEY);
