@@ -105,6 +105,7 @@ const $=id=>document.getElementById(id);
 const FREEMAX_SUPABASE_URL="https://igfjixezytxwrcasrlfg.supabase.co";
 const FREEMAX_SUPABASE_KEY="sb_publishable_FvFHHrU2TLW8KQpkJclDrQ_kYSwyGFi";
 const freemaxAuthClient=window.supabase?.createClient(FREEMAX_SUPABASE_URL,FREEMAX_SUPABASE_KEY);
+let freemaxProfileSync=false;
 function authMessage(message,isError=false){$("authMessage").textContent=message;$("authMessage").style.color=isError?"#ff9b9b":"#f2d27b"}
 async function refreshFREEMAXAuth(session){
  const signedIn=!!session?.user;
@@ -112,7 +113,8 @@ async function refreshFREEMAXAuth(session){
  $("signedInPanel").classList.toggle("hidden",!signedIn);
  $("authStatus").textContent=signedIn?"Your FREEMAX account is connected.":"Create an account or sign in to connect your FREEMAX profile securely.";
  $("signedInEmail").textContent=signedIn?"Signed in as "+session.user.email:"";
- if(signedIn){
+ if(signedIn&&!freemaxProfileSync){
+  freemaxProfileSync=true;
   try{
    const userId=session.user.id;
    const {data:vp,error:vpError}=await freemaxAuthClient.from("viewer_profiles").select("id").eq("user_id",userId).limit(1);
@@ -122,6 +124,7 @@ async function refreshFREEMAXAuth(session){
     if(insertError) throw insertError;
    }
   }catch(error){authMessage("Signed in, but profile setup needs attention: "+error.message,true)}
+  finally{freemaxProfileSync=false}
  }
 }
 if(freemaxAuthClient){
@@ -147,7 +150,7 @@ if(freemaxAuthClient){
  };
  $("signOutBtn").onclick=async()=>{const {error}=await freemaxAuthClient.auth.signOut();if(error)authMessage(error.message,true);else{await refreshFREEMAXAuth(null);authMessage("You have signed out.")}};
  freemaxAuthClient.auth.getSession().then(({data})=>refreshFREEMAXAuth(data.session));
- freemaxAuthClient.auth.onAuthStateChange((_event,session)=>refreshFREEMAXAuth(session));
+ freemaxAuthClient.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>refreshFREEMAXAuth(session),0)});
 }else{
  $("authStatus").textContent="Account sign-in is unavailable because the authentication library did not load.";
  authMessage("Check your internet connection and reload the page.",true);
