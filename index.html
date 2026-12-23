@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="FREEMAX — your cinema universe. Discover movies, anime and shows.">
+<title>FREEMAX | Cinema Universe</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#202020;--gold:#d8ad45;--gold2:#f2d27b;--muted:#aaa;--line:#333;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 system-ui,Arial,sans-serif}a{color:var(--gold2)}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--gold);color:#17120a;font-weight:750}button.secondary{background:#292929;color:#fff;border:1px solid #444}button:disabled{opacity:.5;cursor:not-allowed}
+header{position:sticky;top:0;z-index:10;background:#090909ed;backdrop-filter:blur(12px);border-bottom:1px solid #292929;padding:12px 4%;display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap}
+.logo{font-weight:950;letter-spacing:2px;font-size:24px;color:var(--gold)}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{text-decoration:none;color:#eee;font-size:13px}nav a:hover{color:var(--gold)}
+.wrap{width:min(1180px,92%);margin:auto}.hero{min-height:310px;margin:22px auto;border:1px solid #47391b;border-radius:18px;padding:34px;display:flex;align-items:end;background:radial-gradient(ellipse at 80% 20%,#59431b 0,#221b0e 28%,#101010 68%);overflow:hidden}.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.02;margin:8px 0}.eyebrow{color:var(--gold2);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}.hero p{max-width:620px;color:#ddd}.section{margin:30px auto}.section h2{font-size:23px;margin:0 0 14px}.muted{color:var(--muted)}.tools{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.tools input,.tools select,.field{background:#171717;border:1px solid #444;color:#fff;padding:10px;border-radius:9px;min-width:0}.tools input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}.card{background:var(--panel);border:1px solid #292929;border-radius:12px;overflow:hidden}.poster{height:185px;background:linear-gradient(145deg,#29231a,#111);display:grid;place-items:center;text-align:center;padding:12px;color:var(--gold2);font-weight:850;font-size:18px}.cardbody{padding:11px}.card h3{font-size:14px;margin:0 0 4px}.card p{font-size:12px;color:var(--muted);margin:0 0 10px}.card button{width:100%;font-size:12px;padding:8px}
+.panel{background:var(--panel);border:1px solid #303030;border-radius:14px;padding:17px;margin:12px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.pricegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.price{border:1px solid #54431e;background:linear-gradient(145deg,#211b10,#141414);border-radius:13px;padding:16px}.price strong{font-size:25px;color:var(--gold2)}.price h3{margin:0 0 6px}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#19160f;color:#ddd;border-radius:5px}.hidden{display:none!important}
+video{width:100%;max-height:65vh;background:#000;border-radius:12px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.controls select{background:#222;color:white;border:1px solid #555;padding:9px;border-radius:8px}
+footer{border-top:1px solid #292929;padding:28px 0;color:#aaa;margin-top:40px;font-size:13px}.pill{display:inline-block;border:1px solid #5c4920;color:var(--gold2);padding:3px 8px;border-radius:30px;font-size:11px}
+dialog{background:#151515;color:#fff;border:1px solid #54431e;border-radius:14px;width:min(560px,92vw)}dialog::backdrop{background:#000b}.field{width:100%;margin:5px 0 12px}.small{font-size:12px}
+@media(max-width:600px){header{gap:8px}.hero{padding:22px;min-height:280px}.poster{height:155px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#" aria-label="FREEMAX home">FREE<span style="color:white">MAX</span></a>
+  <nav><a href="#catalogue">Explore</a><a href="#premium">Premium</a><a href="#player">Watch</a><a href="#account">My FREEMAX</a><a href="#admin">Studio</a></nav>
+  <button class="secondary" id="installBtn" hidden>Install app</button>
+</header>
+<main class="wrap">
+<section class="hero">
+ <div><div class="eyebrow">Your cinema universe</div><h1>Stories worth<br><span style="color:var(--gold)">staying for.</span></h1>
+ <p>Explore movies, anime, animation and television in one place. FREEMAX streams only content it is authorised to distribute.</p>
+ <a href="#catalogue"><button>Explore catalogue</button></a></div>
+</section>
+<section class="section" id="catalogue">
+ <h2>Discover</h2><div class="tools"><input id="search" placeholder="Search titles..." aria-label="Search titles"><select id="category"><option value="All">All categories</option><option>Movie</option><option>Anime</option><option>TV Show</option><option>Animation</option><option>Nickelodeon</option><option>Disney</option></select><select id="sort"><option value="featured">Featured</option><option value="az">A–Z</option></select></div>
+ <div class="grid" id="catalogueGrid"></div>
+</section>
+<section class="section" id="player">
+ <h2>FREEMAX Player</h2><div class="panel">
+  <div id="nowPlaying" class="muted">Choose a title with an authorised stream to begin playback.</div>
+  <video id="video" controls playsinline preload="metadata"></video>
+  <div class="controls"><label>Quality <select id="quality"><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></label>
+  <label>Audio <select id="audio"><option>Default audio</option><option>English Dub</option><option>Japanese Original</option><option>French Dub</option><option>Spanish Dub</option><option>German Dub</option><option>Korean Audio</option></select></label>
+  <label>Subtitles <select id="subs"><option value="">Off</option><option>English</option><option>Swahili</option><option>French</option><option>Spanish</option><option>Arabic</option><option>Japanese</option></select></label>
+  <button class="secondary" id="fullscreen">Full screen</button><button class="secondary" id="download">Download</button></div>
+  <p class="small muted">Audio and subtitle options work only when the licensed video includes those tracks. Download availability depends on the rights and hosting provider.</p>
+ </div>
+</section>
+<section class="section" id="account">
+ <h2>My FREEMAX</h2><div class="panel"><div class="row"><label>Viewer profile <select id="profileSelect" class="field"></select></label><label>New profile <input id="newProfile" class="field" placeholder="Profile name"></label><button id="addProfile">Add profile</button></div>
+ <div class="row"><div><h3>Continue watching</h3><div id="continueList" class="muted small">Your local viewing progress will appear here.</div></div><div><h3>My watchlist</h3><div id="watchList" class="muted small">Your saved titles will appear here.</div></div></div><h3>Recommended</h3><div id="recommendations" class="muted small">Recommendations are based on your local watchlist.</div></div>
+</section>
+<section class="section" id="premium">
+ <h2>Choose your experience</h2><div class="notice">Eligible new Premium customers can receive one 30-day introductory trial. The trial and any later recurring payment must be clearly accepted before activation. This demo does not collect payments.</div>
+ <div class="pricegrid" style="margin-top:14px">
+ <div class="price"><span class="pill">FREE</span><h3>Starter</h3><strong>KSh 0</strong><p>360p where available</p><button class="secondary" onclick="alert('Free plan selected. Account activation requires the live backend.')">Choose free</button></div>
+ <div class="price"><span class="pill">30-DAY TRIAL*</span><h3>480p Premium</h3><strong>KSh 155</strong><p>Per month after accepted trial</p><button onclick="selectPlan(155)">Choose plan</button></div>
+ <div class="price"><span class="pill">POPULAR</span><h3>720p Premium</h3><strong>KSh 205</strong><p>Per month after accepted trial</p><button onclick="selectPlan(205)">Choose plan</button></div>
+ <div class="price"><span class="pill">ULTRA</span><h3>1080p Premium</h3><strong>KSh 255</strong><p>Per month after accepted trial</p><button onclick="selectPlan(255)">Choose plan</button></div></div>
+ <p class="small muted">*One trial per eligible customer, subject to final terms. No automatic charge is enabled in this prototype. Payment verification and subscriptions need a secure server integration.</p>
+</section>
+<section class="section" id="admin">
+ <h2>FREEMAX Studio <span class="pill">LOCAL DEMO</span></h2><div class="notice">This dashboard is only a browser-side prototype. Its numbers are local demo data, not real subscribers or revenue. Do not use it to manage real customer accounts or payments.</div>
+ <div class="panel"><div class="row"><div><div class="muted small">Local catalogue entries</div><h2 id="adminTitles">0</h2></div><div><div class="muted small">Demo subscribers</div><h2>0</h2></div><div><div class="muted small">Verified revenue</div><h2>KSh 0</h2></div></div>
+ <h3>Add a licensed title</h3><label>Title<input id="titleInput" class="field" placeholder="Title name"></label><label>Category<select id="typeInput" class="field"><option>Movie</option><option>Anime</option><option>TV Show</option><option>Animation</option><option>Nickelodeon</option><option>Disney</option></select></label><label>Licensed video URL (HTTPS)<input id="streamInput" class="field" placeholder="https://your-authorised-host/video.m3u8"></label><button id="addTitle">Add title</button><p class="small muted">Only add video URLs you own or are licensed to distribute. A secure production admin login and database are required before public launch.</p></div>
+</section>
+<section class="section"><h2>Help & policies</h2><div class="panel"><p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms & conditions</a> · <a href="copyright.html">Copyright & takedown policy</a></p><p class="small muted">Replace the starter policy text with reviewed, accurate policies before accepting users, especially children or international customers.</p></div></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> FREEMAX. All rights reserved. · Black & Gold Cinema Universe<br><span class="small">Prototype: local browser data only. Real streaming, user accounts, subscriptions, payments, analytics and secure administration are not connected.</span></div></footer>
+<script>
+const initialTitles=[
+ ["Oppenheimer","Movie"],["The Dark Knight","Movie"],["Avengers: Infinity War","Movie"],["Sonic the Hedgehog","Movie"],["Spider-Man: No Way Home","Movie"],["Inside Out 2","Animation"],["Jumanji: Welcome to the Jungle","Movie"],["Interstellar","Movie"],
+ ["Naruto","Anime"],["One Piece","Anime"],["Demon Slayer","Anime"],["Attack on Titan","Anime"],["Death Note","Anime"],["Sam & Cat","Nickelodeon"],["Henry Danger","Nickelodeon"],["SpongeBob SquarePants","Nickelodeon"],["The Thundermans","Nickelodeon"],["Hannah Montana","Disney"],["Wizards of Waverly Place","Disney"],["Phineas and Ferb","Animation"],["Gravity Falls","Animation"],["Tom and Jerry","Animation"],["Avatar: The Last Airbender","Animation"],["Stranger Things","TV Show"],["Wednesday","TV Show"]
+].map((x,i)=>({id:i+1,title:x[0],category:x[1],streams:{},added:false}));
+let titles=JSON.parse(localStorage.getItem("fm_titles")||"null")||initialTitles;
+let watch=JSON.parse(localStorage.getItem("fm_watch")||"{}");
+let saved=JSON.parse(localStorage.getItem("fm_saved")||"[]");
+let profiles=JSON.parse(localStorage.getItem("fm_profiles")||'["Main profile"]');
+let activeProfile=localStorage.getItem("fm_active_profile")||profiles[0];
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem("fm_titles",JSON.stringify(titles));localStorage.setItem("fm_watch",JSON.stringify(watch));localStorage.setItem("fm_saved",JSON.stringify(saved));localStorage.setItem("fm_profiles",JSON.stringify(profiles));localStorage.setItem("fm_active_profile",activeProfile)}
+function render(){
+ const q=$("search").value.toLowerCase(),cat=$("category").value;
+ let list=titles.filter(t=>(cat==="All"||t.category===cat)&&t.title.toLowerCase().includes(q));
+ if($("sort").value==="az")list.sort((a,b)=>a.title.localeCompare(b.title));
+ $("catalogueGrid").innerHTML=list.map(t=>`<article class="card"><div class="poster">${escapeHtml(t.title)}</div><div class="cardbody"><h3>${escapeHtml(t.title)}</h3><p>${escapeHtml(t.category)}</p><button onclick="playTitle(${t.id})">Watch</button><button class="secondary" style="margin-top:6px" onclick="toggleSave(${t.id})">${saved.includes(t.id)?"Remove saved":"＋ Watchlist"}</button></div></article>`).join("")||'<p class="muted">No titles found.</p>';
+ $("adminTitles").textContent=titles.length;renderPersonal();
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function playTitle(id){
+ const t=titles.find(x=>x.id===id);if(!t)return;
+ const q=$("quality").value,src=t.streams&&t.streams[q];
+ $("nowPlaying").textContent="Selected: "+t.title;
+ if(!src){alert("This title has no licensed stream connected yet. FREEMAX will not load unauthorised copies.");return}
+ const v=$("video");v.src=src;v.play().catch(()=>{});watch[id]={title:t.title,time:0,updated:Date.now()};persist();renderPersonal();
+}
+function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();render()}
+function renderPersonal(){
+ $("profileSelect").innerHTML=profiles.map(p=>`<option ${p===activeProfile?"selected":""}>${escapeHtml(p)}</option>`).join("");
+ const w=Object.entries(watch).filter(([id])=>titles.some(t=>t.id===+id));
+ $("continueList").innerHTML=w.length?w.map(([id,x])=>`<button class="secondary" onclick="playTitle(${id})">${escapeHtml(x.title)}</button>`).join(" "):"Nothing watched yet.";
+ $("watchList").innerHTML=saved.length?saved.map(id=>titles.find(t=>t.id===id)?.title).filter(Boolean).map(escapeHtml).join(" · "):"No saved titles yet.";
+ const rec=titles.filter(t=>saved.some(id=>titles.find(x=>x.id===id)?.category===t.category)&&!saved.includes(t.id)).slice(0,4);
+ $("recommendations").textContent=rec.length?rec.map(t=>t.title).join(" · "):"Save titles to see category-based suggestions.";
+}
+$("search").addEventListener("input",render);$("category").addEventListener("change",render);$("sort").addEventListener("change",render);
+$("addProfile").onclick=()=>{const n=$("newProfile").value.trim();if(!n)return;if(profiles.some(p=>p.toLowerCase()===n.toLowerCase()))return alert("That profile already exists.");profiles.push(n);activeProfile=n;$("newProfile").value="";persist();render()};
+$("profileSelect").onchange=e=>{activeProfile=e.target.value;persist();renderPersonal()};
+$("addTitle").onclick=()=>{const name=$("titleInput").value.trim(),url=$("streamInput").value.trim();if(!name)return alert("Enter a title.");if(url&&!/^https:\/\//i.test(url))return alert("Only HTTPS video URLs are accepted.");titles.push({id:Math.max(0,...titles.map(t=>t.id))+1,title:name,category:$("typeInput").value,streams:url?{360:url,480:url,720:url,1080:url}:{}});$("titleInput").value="";$("streamInput").value="";persist();render();alert("Added to this browser only.")};
+$("fullscreen").onclick=()=>{const v=$("video");if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
+$("download").onclick=()=>{const v=$("video");if(!v.src)return alert("No licensed stream is selected.");const a=document.createElement("a");a.href=v.src;a.download="freemax-video";a.click();alert("Your host must permit downloads; this may not work for HLS streams.")};
+$("video").addEventListener("timeupdate",()=>{const src=$("video").src;const t=titles.find(x=>Object.values(x.streams||{}).includes(src));if(t){watch[t.id]={title:t.title,time:$("video").currentTime,updated:Date.now()};persist()}});
+function selectPlan(amount){alert("You selected KSh "+amount+"/month. This prototype does not take payment or activate a trial. A secure backend and verified payment integration are required.")};
+$("year").textContent=new Date().getFullYear();render();
+let deferredPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("installBtn").hidden=false});
+$("installBtn").onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("installBtn").hidden=true};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
